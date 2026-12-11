@@ -1,0 +1,25 @@
+{
+  "prompt_version": "v1",
+  "model_name": "gpt-4o-mini",
+  "run_name": "baseline-v1",
+  "samples": [
+    {
+      "question": "What does RAG combine?",
+      "answer": "RAG combines retrieval with generation.",
+      "contexts": ["Retrieval-Augmented Generation combines an information retrieval system with a language model."],
+      "ground_truth": "It combines retrieval and generation.",
+      "latency_ms": 420,
+      "prompt_tokens": 180,
+      "completion_tokens": 20
+    },
+    {
+      "question": "Why should an evaluation platform measure latency?",
+      "answer": "Latency affects user experience and application reliability.",
+      "contexts": ["Latency, token usage, and reliability are important production LLM metrics."],
+      "ground_truth": "To understand user experience and reliability cost.",
+      "latency_ms": 510,
+      "prompt_tokens": 200,
+      "completion_tokens": 24
+    }
+  ]
+}
