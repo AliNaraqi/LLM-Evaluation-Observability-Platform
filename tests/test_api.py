@@ -31,7 +31,7 @@ def test_evaluate():
     assert body["prompt_version"] == "test-v1"
     assert set(body["metrics"]) == {
         "context_precision", "context_recall", "faithfulness",
-        "answer_relevancy", "factual_correctness",
+        "answer_relevancy", "factual_correctness", "hallucination_score",
     }
 
 

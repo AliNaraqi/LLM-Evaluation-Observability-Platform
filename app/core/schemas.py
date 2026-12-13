@@ -11,6 +11,8 @@ class EvaluationSample(BaseModel):
     latency_ms: float | None = None
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
+    finish_reason: str | None = None
+    expected_schema: dict[str, Any] | None = None
 
 
 class EvaluationRequest(BaseModel):
@@ -19,6 +21,10 @@ class EvaluationRequest(BaseModel):
     model_name: str = "gpt-4o-mini"
     run_name: str | None = None
     baseline_run_id: str | None = None
+    dataset_id: str = "default"
+    dataset_version: str = "unversioned"
+    corpus_version: str = "unversioned"
+    output_schema: dict[str, Any] | None = None
 
 
 class MetricSet(BaseModel):
@@ -27,6 +33,14 @@ class MetricSet(BaseModel):
     faithfulness: float
     answer_relevancy: float
     factual_correctness: float
+    hallucination_score: float = 0.0
+
+
+class StructuralMetrics(BaseModel):
+    empty_response_rate: float
+    truncation_rate: float
+    parsing_failure_rate: float
+    validation_failure_rate: float
 
 
 class LatencyAndCost(BaseModel):
@@ -41,14 +55,19 @@ class RegressionResult(BaseModel):
     baseline_run_id: str | None = None
     metric_deltas: dict[str, float] = Field(default_factory=dict)
     passed: bool = True
+    incompatible_reason: str | None = None
 
 
 class EvaluationResult(BaseModel):
     run_id: str
     prompt_version: str
     model_name: str
+    dataset_id: str = "default"
+    dataset_version: str = "unversioned"
+    corpus_version: str = "unversioned"
     metrics: MetricSet
     operations: LatencyAndCost
+    structural: StructuralMetrics
     regression: RegressionResult
     ragas_available: bool
     metadata: dict[str, Any] = Field(default_factory=dict)
