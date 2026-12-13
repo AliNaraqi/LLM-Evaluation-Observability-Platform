@@ -7,3 +7,4 @@ mlartifacts/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
+.dataset_snapshots/

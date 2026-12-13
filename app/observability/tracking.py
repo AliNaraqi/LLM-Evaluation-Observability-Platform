@@ -45,12 +45,46 @@ class Tracker:
             return active.info.run_id if active else "local-" + str(id(metrics))
         return "local-" + str(id(metrics))
 
+    def log_dataset_version(
+        self,
+        dataset_id: str,
+        dataset_version: str,
+        corpus_version: str,
+        dataset_fingerprint: str,
+        corpus_fingerprint: str,
+    ) -> None:
+        params = {
+            "dataset_id": dataset_id,
+            "dataset_version": dataset_version,
+            "corpus_version": corpus_version,
+        }
+        tags = {
+            "dataset_fingerprint": dataset_fingerprint,
+            "corpus_fingerprint": corpus_fingerprint,
+        }
+        if self.mlflow:
+            self.mlflow.log_params(params)
+            self.mlflow.set_tags(tags)
+
+    def log_structural_metrics(self, structural_metrics: dict[str, float]) -> None:
+        if self.mlflow:
+            self.mlflow.log_metrics(structural_metrics)
+
     def get_run_metrics(self, run_id: str) -> dict[str, float]:
         if not self.mlflow:
             return {}
         try:
             run = self.mlflow.tracking.MlflowClient().get_run(run_id)
             return dict(run.data.metrics)
+        except Exception:
+            return {}
+
+    def get_run_metadata(self, run_id: str) -> dict[str, str]:
+        if not self.mlflow:
+            return {}
+        try:
+            run = self.mlflow.tracking.MlflowClient().get_run(run_id)
+            return {**dict(run.data.params), **dict(run.data.tags)}
         except Exception:
             return {}
 
